@@ -16,6 +16,7 @@ export const links = [
   { id: 'telegram', icon: 'FaTelegram', color: '#229ED9', label: { km: 'Telegram', en: 'Telegram' }, hint: { km: 'ឆាតផ្ទាល់ ឬឆានែល', en: 'Chat or channel' }, url: 'https://t.me/doeunsophors' },
   { id: 'whatsapp', icon: 'FaWhatsapp', color: '#25D366', label: { km: 'WhatsApp', en: 'WhatsApp' }, hint: { km: 'ផ្ញើសារភ្លាមៗ', en: 'Message me directly' }, url: 'https://wa.me/85599390353' },
   { id: 'youtube', icon: 'FaYoutube', color: '#FF0033', label: { km: 'YouTube', en: 'YouTube' }, hint: { km: 'វីដេអូថ្មីៗ', en: 'Latest videos' }, url: 'https://www.youtube.com/@mrruzita' },
+  { id: 'mail', icon: 'FaMail', color: '#000000', label: { km: 'Mail', en: 'Mail' }, hint: { km: 'សារអទៅកាន់ម៊ែល', en: 'Email' }, url: 'mailto:sophorsdoueun@gmail.com' },
 ]
 
 export const ui = {
