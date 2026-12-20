@@ -51,14 +51,43 @@ export default function App() {
     document.title = `${profile.name[lang]} | Links`
   }, [dark, lang])
 
-  const share = async () => {
-    const data = { title: profile.name[lang], url: window.location.href }
+  const flash = (msg) => {
+    setToast(msg)
+    setTimeout(() => setToast(''), 2000)
+  }
+
+  // ចម្លងតំណ៖ Clipboard API → execCommand → ប្រអប់ឱ្យចម្លងដោយដៃ
+  const copyLink = async (url) => {
     try {
-      if (navigator.share) return await navigator.share(data)
-      await navigator.clipboard.writeText(data.url)
-      setToast(t.copied)
-      setTimeout(() => setToast(''), 2000)
-    } catch { /* cancelled */ }
+      await navigator.clipboard.writeText(url)
+      return true
+    } catch { /* បន្តវិធីបន្ទាប់ */ }
+    try {
+      const ta = document.createElement('textarea')
+      ta.value = url
+      ta.setAttribute('readonly', '')
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'
+      document.body.appendChild(ta)
+      ta.select()
+      ta.setSelectionRange(0, url.length)
+      const ok = document.execCommand('copy')
+      document.body.removeChild(ta)
+      return ok
+    } catch { return false }
+  }
+
+  const share = async () => {
+    const url = window.location.href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: profile.name[lang], text: profile.name[lang], url })
+        return
+      } catch (e) {
+        if (e && e.name === 'AbortError') return // អ្នកប្រើបិទម៉ឺនុយ
+      }
+    }
+    if (await copyLink(url)) flash(t.copied)
+    else window.prompt('Copy link', url)
   }
 
   return (
@@ -113,7 +142,7 @@ export default function App() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-lg font-semibold leading-snug">{l.label[lang]}</span>
-                {/* <span className="block truncate text-sm text-ink/60 dark:text-white/60">{l.hint[lang]}</span> */}
+                <span className="block truncate text-sm text-ink/60 dark:text-white/60">{l.hint[lang]}</span>
               </span>
             </a>
           )
